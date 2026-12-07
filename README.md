@@ -79,8 +79,11 @@ The resulting datasets are persisted as Delta tables within the Silver schema.
 The Gold layer establishes a fact-and-dimension data model designed to support downstream sales analysis and business intelligence.
 
 Three dimension tables provide descriptive business context:
+
 | `products_dim_gold` | Product attributes enriched with corresponding brand and category description. |
+
 | `customers_gold` | Customer attributes enriched with geographical region classifications. |
+
 | `date_gold` | Calendar attributes, including date identifiers, month names, quarters, and weekend indicators. |
 
 The `order_items_gold` fact table consolidates transaction-level information, including customer, product and date identifiers, sales channels, coupon attributes, quantities and calculated financial measures.
