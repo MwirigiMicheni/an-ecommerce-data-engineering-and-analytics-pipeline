@@ -164,12 +164,12 @@ The jobs incorporate scheduling and trigger configurations to support automated 
 
 This arrangement separates dimension and fact processing while providing a higher-level mechanism for coordinating the two workflows.
 
-<a href="images/jobs/job_runs.png" target="_blank" rel="noopener noreferrer">
+<a href="images/jobs/dimensions_facts_processing_tasks.png" target="_blank" rel="noopener noreferrer">
   <img
     width="1536"
     height="915"
-    alt="Successful Job Runs"
-    src="images/jobs/job_runs.png"
+    alt="Orchestration Using Jobs"
+    src="images/jobs/dimensions_facts_processing_tasks.png"
   />
 </a>
 
