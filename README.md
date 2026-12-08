@@ -18,7 +18,7 @@ The solution follows the **Medallion Architecture**, organizing data processing 
 
 Each layer serves a distinct purpose within the broader data pipeline.
 
-<a href="docs/Databricks E-Commerce Data Pipeline.png">
+<a href="docs/Databricks E-Commerce Data Pipeline.png" target="_blank" rel="noopener noreferrer">
   <img
     width="1536"
     height="915"
@@ -164,7 +164,14 @@ The jobs incorporate scheduling and trigger configurations to support automated 
 
 This arrangement separates dimension and fact processing while providing a higher-level mechanism for coordinating the two workflows.
 
-<img width="1366" height="768" alt="job_runs" src="https://github.com/user-attachments/assets/857680a6-bf7f-4082-8202-87ba23d0b799" />
+<a href="images/jobs/job_runs.png" target="_blank" rel="noopener noreferrer">
+  <img
+    width="1536"
+    height="915"
+    alt="Successful Job Runs"
+    src="images/jobs/job_runs.png"
+  />
+</a>
 
 
 ## 6. Sales Analytics
@@ -172,7 +179,7 @@ This arrangement separates dimension and fact processing while providing a highe
 A basic sales dashboard was developed within Databricks using the project's processed data.
 
 The dashboard represents the initial analytical application of the Gold-layer datasets, providing a reporting interface for examining sales-related information.
-| <img width="1366" height="768" alt="dashboard_I" src="https://github.com/user-attachments/assets/b59ecb00-a1d5-451a-b70e-6fef060f97da" /> | <img width="1366" height="768" alt="dashboard_II" src="https://github.com/user-attachments/assets/a265d75e-5e73-4343-a5a2-747331340f5f" /> |
+| <a href="assets/dashboard_I.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_I" src="assets/dashboard_I.png" /></a> | <a href="assets/dashboard_II.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_II" src="assets/dashboard_II.png" /></a> |
 |:---:|:---:|
 
 
