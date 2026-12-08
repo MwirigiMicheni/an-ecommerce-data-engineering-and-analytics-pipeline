@@ -148,6 +148,7 @@ The processing workflow is organized into three Databricks Jobs:
 The jobs incorporate scheduling and trigger configurations to support automated execution of the processing workflow.
 
 This arrangement separates dimension and fact processing while providing a higher-level mechanism for coordinating the two workflows.
+
 <img width="1366" height="768" alt="job_runs" src="https://github.com/user-attachments/assets/857680a6-bf7f-4082-8202-87ba23d0b799" />
 
 
@@ -156,10 +157,8 @@ This arrangement separates dimension and fact processing while providing a highe
 A basic sales dashboard was developed within Databricks using the project's processed data.
 
 The dashboard represents the initial analytical application of the Gold-layer datasets, providing a reporting interface for examining sales-related information.
-| | |
+| <img width="1366" height="768" alt="dashboard_I" src="https://github.com/user-attachments/assets/b59ecb00-a1d5-451a-b70e-6fef060f97da" /> | <img width="1366" height="768" alt="dashboard_II" src="https://github.com/user-attachments/assets/a265d75e-5e73-4343-a5a2-747331340f5f" /> |
 |:---:|:---:|
-| !(<img width="1366" height="768" alt="dashboard_I" src="https://github.com/user-attachments/assets/b59ecb00-a1d5-451a-b70e-6fef060f97da" />
-) | !(<img width="1366" height="768" alt="dashboard_II" src="https://github.com/user-attachments/assets/a265d75e-5e73-4343-a5a2-747331340f5f" />) |
 
 
 ## 7. Repository Contents
