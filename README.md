@@ -18,6 +18,8 @@ The solution follows the **Medallion Architecture**, organizing data processing 
 
 Each layer serves a distinct purpose within the broader data pipeline.
 
+<img width="1536" height="915" alt="Databricks E-Commerce Data Pipeline" src="https://github.com/user-attachments/assets/2dae2f8f-b6cd-443d-8bef-2386ecde980f" />
+
 ### 2.1 Data Sources
 
 The pipeline uses CSV datasets stored in a ***Databricks Volume***:
@@ -80,37 +82,43 @@ The Gold layer establishes a fact-and-dimension data model designed to support d
 
 Three dimension tables provide descriptive business context:
 
-| `products_dim_gold` | Product attributes enriched with corresponding brand and category description. |
-
+| Table | Description |
+|---|---|
+| `products_dim_gold` | Product attributes enriched with corresponding brand and category descriptions. |
 | `customers_gold` | Customer attributes enriched with geographical region classifications. |
-
 | `date_gold` | Calendar attributes, including date identifiers, month names, quarters, and weekend indicators. |
 
-The `order_items_gold` fact table consolidates transaction-level information, including customer, product and date identifiers, sales channels, coupon attributes, quantities and calculated financial measures.
+The `order_items_gold` fact table consolidates transaction-level information, including customer, product, and date identifiers, sales channels, coupon attributes, quantities, and calculated financial measures.
 
-**Dimension enrichment**
+### Dimension enrichment
 
-Product records are joined with brand and category information to provide descriptive attributes for analytical reporting.
+- Product records are joined with brand and category information to provide descriptive attributes for analytical reporting.
+- Customer records are enriched using a country-and-state-to-region mapping implemented through a PySpark DataFrame.
+- The date dimension receives additional calendar attributes, including a numerical date identifier, month name, and weekend indicator.
 
-Customer records are enriched using a country-and-state-to-region mapping implemented through a PySpark DataFrame.
-
-The date dimension receives additional calendar attributes, including a numerical date identifier, month name, and weekend indicator.
-
-**Fact table calculations**
+### Fact table calculations
 
 The transaction-level fact table incorporates several calculated financial measures:
 
-- Gross amount: quantity multiplied by unit price.
-- Discount amount: calculated from gross amount and the applicable discount percentage.
-- Net amount: gross amount, including tax, less the discount.
-- Net amount in INR: converted using configured currency conversion rates.
-- Net amount in USD: derived using the configured INR-to-USD conversion rate.
+- **Gross amount:** Quantity multiplied by unit price.
+- **Discount amount:** Calculated from gross amount and the applicable discount percentage.
+- **Net amount:** Gross amount, including tax, less the discount.
+- **Net amount in INR:** Converted using configured currency conversion rates.
+- **Net amount in USD:** Derived using the configured INR-to-USD conversion rate.
 
 Additional attributes include transaction identifiers, customer and product identifiers, sales channel, coupon information, and transaction dates.
 
 Currency conversion rates are defined within the processing notebook as a static mapping rather than retrieved from a live exchange-rate source.
 
-The resulting `order_items_gold` table provides the principal transaction-level dataset for sales analysis.
+### Denormalized analytical view
+
+To simplify downstream analysis, a SQL view, `fact_transactions_denorm`, is created by joining `order_items_gold` with `date_gold` and `products_dim_gold`.
+
+The view retains the transaction-level fact attributes and adds descriptive product and calendar information, including SKU, category and brand details, product characteristics, month and day names, quarter, week, weekend indicators, and hour of day extracted from the transaction timestamp.
+
+The `customers_gold` dimension remains available as a separate analytical table but is not currently included in this view.
+
+The resulting denormalized view provides a consolidated, analysis-ready dataset for the Databricks sales dashboard, reducing the need for additional dimension joins when building visualizations and reporting measures.
 
 ## 3. Technology Stack
 
@@ -141,9 +149,9 @@ Processed tables are written in Delta format using Spark's table-writing functio
 
 The processing workflow is organized into three Databricks Jobs:
 
-1. **Dimensions Processing Job:** Coordinates the execution of the dimension-related Bronze, Silver, and Gold notebooks.
-2. **Facts Processing Job:** Coordinates the execution of the transactional fact-processing notebooks across the three layers.
-3. **Orchestration Job:** Coordinates the execution of the two distinct processing jobs.
+1. **ecommerce_dimensions_processing:** Coordinates the execution of the dimension-related Bronze, Silver, and Gold notebooks.
+2. **ecommerce_facts_processing:** Coordinates the execution of the transactional fact-processing notebooks across the three layers.
+3. **ecommerce_dimensions_facts_processing:** Coordinates the execution of the two distinct processing jobs.
 
 The jobs incorporate scheduling and trigger configurations to support automated execution of the processing workflow.
 
