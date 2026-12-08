@@ -18,7 +18,7 @@ The solution follows the **Medallion Architecture**, organizing data processing 
 
 Each layer serves a distinct purpose within the broader data pipeline.
 
-<a href="docs/Databricks E-Commerce Data Pipeline.png" target="_blank" rel="noopener noreferrer">
+<a href="docs/Databricks E-Commerce Data Pipeline.png" target="_blank">
   <img
     width="1536"
     height="915"
