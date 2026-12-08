@@ -179,8 +179,8 @@ This arrangement separates dimension and fact processing while providing a highe
 A basic sales dashboard was developed within Databricks using the project's processed data.
 
 The dashboard represents the initial analytical application of the Gold-layer datasets, providing a reporting interface for examining sales-related information.
-| <a href="assets/dashboard_I.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_I" src="assets/dashboard_I.png" /></a> | <a href="assets/dashboard_II.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_II" src="assets/dashboard_II.png" /></a> |
-|:---:|:---:|
+**| <a href="assets/dashboard_I.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_I" src="assets/dashboard_I.png" /></a> | <a href="assets/dashboard_II.png" target="_blank" rel="noopener noreferrer"><img width="1366" height="768" alt="dashboard_II" src="assets/dashboard_II.png" /></a> |
+|:---:|:---:|**
 
 
 ## 7. Repository Contents
