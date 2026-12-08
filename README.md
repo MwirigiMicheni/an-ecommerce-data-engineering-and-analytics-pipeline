@@ -171,7 +171,18 @@ The dashboard represents the initial analytical application of the Gold-layer da
 
 ## 7. Repository Contents
 
-The repository preserves the original Databricks notebooks used to implement the pipeline.
+The repository preserves the Databricks notebooks used to implement the pipeline, alongside supporting documentation and screenshots of the project's outputs.
+
+### Project Structure
+
+| Directory / File | Contents |
+|---|---|
+| `README.md` | Main project documentation, covering the architecture, implementation, processing logic, and analytical outputs. |
+| `docs/` | Architecture diagram and a brief Markdown document explaining the pipeline architecture and workflow. |
+| `images/` | Screenshots documenting the Unity Catalog structure, sales dashboard, and Databricks job orchestration. |
+| `notebooks/` | Seven Jupyter notebooks containing the pipeline implementation. |
+
+### Notebook Inventory
 
 | Notebook | Responsibility |
 |---|---|
@@ -183,7 +194,13 @@ The repository preserves the original Databricks notebooks used to implement the
 | `gold_dimensions_processing.ipynb` | Analytical dimension construction |
 | `gold_facts_processing.ipynb` | Analytical fact construction |
 
-Additional documentation and visual assets will be included as the repository is finalized.
+### Supporting Visual Documentation
+
+The `images/` directory is organized into three subfolders:
+
+- **`catalog_schemas/`** – Screenshots of the project's Unity Catalog structure, including its catalogs, schemas, and tables.
+- **`dashboard/`** – Screenshots of the Databricks `sales_insights_dashboard`, illustrating the analytical output.
+- **`jobs/`** – Screenshots documenting the Databricks processing jobs and their orchestration.
 
 ## 8. Project Limitations and Potential Extensions
 
